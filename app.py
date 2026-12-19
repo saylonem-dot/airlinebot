@@ -1,7 +1,7 @@
 import streamlit as st
 from openai import OpenAIError
 
-from bot import CONFIG, DATA_FILE, load_data, stream_answer
+from bot import DATA_FILE, get_setting, load_data, stream_answer
 
 st.set_page_config(page_title="SkyNova Airways Assistant", page_icon="✈️")
 
@@ -15,8 +15,8 @@ def get_data(modified: float):
 st.title("✈️ SkyNova Airways Assistant")
 st.caption("Ask about booking, baggage, check-in, changes, delays, onboard services and miles.")
 
-if not CONFIG.get("openai_api_key"):
-    st.error("Add openai_api_key to the .env file, then restart the app.")
+if not get_setting("openai_api_key"):
+    st.error("Add openai_api_key to the .env file, or to the app's secrets on Streamlit Cloud.")
     st.stop()
 
 df = get_data(DATA_FILE.stat().st_mtime)
